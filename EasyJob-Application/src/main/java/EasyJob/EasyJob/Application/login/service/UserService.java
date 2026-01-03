@@ -1,8 +1,8 @@
-package EasyJob.EasyJob.Application.service;
+package EasyJob.EasyJob.Application.login.service;
 
 import EasyJob.EasyJob.Application.dto.UserRegisterRequest;
-import EasyJob.EasyJob.Application.entity.UserEntity;
-import EasyJob.EasyJob.Application.repository.UserRepository;
+import EasyJob.EasyJob.Application.login.entity.User;
+import EasyJob.EasyJob.Application.login.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -22,33 +22,33 @@ public class UserService {
     }
 
     //🟢 Register function.
-    public UserEntity registerUser(UserRegisterRequest registerRequest){
-        UserEntity user = new UserEntity();
+    public User registerUser(UserRegisterRequest registerRequest){
+        User user = new User();
 
         user.setEmail(registerRequest.getEmail());
         user.setUsername(registerRequest.getUsername());
         user.setPassword(registerRequest.getPassword());
         user.setTelephonenumber(registerRequest.getTelephonenumber());
-        user.setRoles("USER");
+        user.setRoles(User.Role.EMPLOYER);
         user.setCreateWhen(LocalDateTime.now());
 
         return userRepository.save(user);
     }
 
     //🟢 Search for email and username.
-    public Optional<UserEntity> findByEmail(String email){
+    public Optional<User> findByEmail(String email){
         return userRepository.findByEmail(email);
     }
-    public Optional<UserEntity> findByUsername(String username){
+    public Optional<User> findByUsername(String username){
         return userRepository.findByUsername(username);
     }
 
     //🟢 Verify function to login.
-    public Optional<UserEntity> login(String email, String password){
-        Optional<UserEntity> userOptional = userRepository.findByEmail(email);
+    public Optional<User> login(String email, String password){
+        Optional<User> userOptional = userRepository.findByEmail(email);
 
         if (userOptional.isPresent()){
-            UserEntity userEmail = userOptional.get();
+            User userEmail = userOptional.get();
 
             if (userEmail.getPassword().equals(password)){
                 return Optional.of(userEmail);

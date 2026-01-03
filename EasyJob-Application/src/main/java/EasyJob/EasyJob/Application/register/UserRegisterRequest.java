@@ -1,10 +1,13 @@
-package EasyJob.EasyJob.Application.dto;
+package EasyJob.EasyJob.Application.register;
+
+import EasyJob.EasyJob.Application.login.entity.User;
 
 public class UserRegisterRequest {
 
     private String email;
     private String username;
     private String password;
+    private User.Role role;
     private String telephonenumber;
 
     public String getEmail() {
@@ -37,5 +40,13 @@ public class UserRegisterRequest {
 
     public void setTelephonenumber(String telephonenumber) {
         this.telephonenumber = telephonenumber;
+    }
+
+    public User.Role getRole() {
+        return role;
+    }
+
+    public void setRole(User.Role role) {
+        this.role = role;
     }
 }

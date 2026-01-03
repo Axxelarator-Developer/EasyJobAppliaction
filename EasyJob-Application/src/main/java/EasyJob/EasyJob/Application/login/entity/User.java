@@ -1,15 +1,19 @@
-package EasyJob.EasyJob.Application.entity;
+package EasyJob.EasyJob.Application.login.entity;
+import EasyJob.EasyJob.Application.admin.entity.FreelancerApplication;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "users")
-public class UserEntity {
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long user_id;
 
     @Column (unique = true,nullable = false)
     private String email;
@@ -20,15 +24,29 @@ public class UserEntity {
     @Column(nullable = false)
     private String password;
 
-    private String roles;
+    @Enumerated(EnumType.STRING)
+    private Role roles;
     private String telephonenumber;
     private LocalDateTime createWhen = LocalDateTime.now();
 
-    public UserEntity(){
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonBackReference
+    private FreelancerApplication freelancerApplication;
+
+    public User(){
     }
 
-    public UserEntity(Long id, String email, String username, String password, String roles,String telephonenumber, LocalDateTime createWhen) {
-        this.id = id;
+    public void setRole(Role role) {
+    }
+
+    public enum Role{
+        ADMIN,
+        EMPLOYER,
+        FREELANCER
+    }
+
+    public User(Long user_id, String email, String username, String password, Role roles, String telephonenumber, LocalDateTime createWhen) {
+        this.user_id = user_id;
         this.email = email;
         this.username = username;
         this.password = password;
@@ -37,12 +55,12 @@ public class UserEntity {
         this.createWhen = createWhen;
     }
 
-    public Long getId() {
-        return id;
+    public Long getUser_id() {
+        return user_id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setUser_id(Long user_id) {
+        this.user_id = user_id;
     }
 
     public String getEmail() {
@@ -69,11 +87,11 @@ public class UserEntity {
         this.password = password;
     }
 
-    public String getRoles() {
+    public Role getRoles() {
         return roles;
     }
 
-    public void setRoles(String roles) {
+    public void setRoles(Role roles) {
         this.roles = roles;
     }
 
@@ -91,5 +109,13 @@ public class UserEntity {
 
     public void setCreateWhen(LocalDateTime createWhen) {
         this.createWhen = createWhen;
+    }
+
+    public FreelancerApplication getFreelancerApplication() {
+        return freelancerApplication;
+    }
+
+    public void setFreelancerApplication(FreelancerApplication freelancerApplication) {
+        this.freelancerApplication = freelancerApplication;
     }
 }

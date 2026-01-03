@@ -1,8 +1,8 @@
-package EasyJob.EasyJob.Application.controller;
+package EasyJob.EasyJob.Application.login.controller;
 
 import EasyJob.EasyJob.Application.dto.UserRegisterRequest;
-import EasyJob.EasyJob.Application.entity.UserEntity;
-import EasyJob.EasyJob.Application.service.UserService;
+import EasyJob.EasyJob.Application.login.entity.User;
+import EasyJob.EasyJob.Application.login.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -37,7 +37,7 @@ public class UserController {
         String email = body.get("email");
         String password = body.get("password");
 
-        Optional<UserEntity> userOptional = userService.login(email,password);
+        Optional<User> userOptional = userService.login(email,password);
 
         if (userOptional.isPresent()){
             return ResponseEntity.ok("Login Successfully.");
